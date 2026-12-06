@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wanderburg Codex</title>
+<meta name="description" content="Planner and reference for Wanderburg: vehicles, modules, upgrades, artifacts, enemies and biomes, with the game's own formulas.">
+<link rel="stylesheet" href="styles.css?v=a8e8bbdb">
+</head>
+<body>
+<header id="top">
+  <a href="#/" class="brand">Wanderburg <span>Codex</span></a>
+  <label class="nav"><span class="sr">View</span><select id="nav" aria-label="View"></select></label>
+</header>
+<main id="main"></main>
+<div id="overlay-root" class="hidden" aria-hidden="true"></div>
+<script src="data/data.js?v=17684913"></script>
+<script src="calc.js?v=3936eefa"></script>
+<script src="app.js?v=c6729fc3"></script>
+<script>
+// offline + self-updating (sw.js); https only, so local http previews never cache
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloading) return;
+    reloading = true;
+    location.reload();
+  });
+  navigator.serviceWorker.ready.then((reg) => {
+    (reg.active || navigator.serviceWorker.controller)?.postMessage({ type: "precache" });
+  });
+}
+</script>
+<!-- Cloudflare Web Analytics: inert until public release (rule A-analytics).
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5abb0125b524ee8a96efbe9899114a4"}'></script>
+-->
+</body>
+</html>
